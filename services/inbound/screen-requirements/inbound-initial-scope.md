@@ -5,8 +5,7 @@
 - 対象サービス: `inbound` (暫定識別子 = owner-decisions.md 確認事項 #8)
 - 根拠タスク: Notion タスク ID 1927 (3Q KPI G3-1・当初期日 2026-11-13 → 2026-12-25 へ再設定。カラースキーム 1629・フォントフェイス 1630 は 2027-02-26、親「インバウンド定義」1628 は 2027-03-31)
 - 影響度: 未判定 (Web部責任者の判定待ち = governance/review-approval-rules.md §8)
-- 想定レビュー者・合意者: Web部責任者・チーフデザイナー・大金 (2026-12-08 オーナー指定)
-- ファイル名: 暫定 (命名規則の正本は未整備)
+- ファイル名・配置: 暫定 (命名規則の正本は未整備。配置の可否は §3 未決事項 U-1)
 
 ---
 
@@ -14,8 +13,8 @@
 
 - 問題: インバウンドの初期範囲 (最小部品・代表画面部分・受入条件) を、1つの一覧で確定・合意したものがない
 - 決定: 未決。本書は合意のたたき台であり、何も確定しない
-- 推奨案: 最小部品 = Button (主ボタン)・Input・LanguageSwitcher の3種、代表画面部分 = TOP の検索フォーム
-- 次のアクション: 影響度判定 → 内容レビュー → 合意。環境・手順の確認は G3-5 で扱い、本書の対象外とする
+- 推奨案: 最小部品 = Button (主ボタン)・Input・LanguageSwitcher の3種、代表画面部分 = 検索フォーム。LanguageSwitcher の扱いは A案・B案から選ぶ (§1)
+- 次のアクション: 影響度判定と U-1 の判断 → 内容レビュー → 合意と記録。環境・手順の確認は G3-5 で扱い、本書の対象外とする
 
 ---
 
@@ -25,46 +24,93 @@
 
 | 区分 | 対象 | 選定理由 [推奨] | 根拠 [事実] |
 | --- | --- | --- | --- |
-| 最小部品 1 | Button (`Button.primary`) | 予約・検索の主導線であり、確定済みの状態 (disabled) を持つ唯一の部品 | components.md Button・owner-decisions.md §45 |
-| 最小部品 2 | Input (`Input.default`) | 検索フォームを構成する。状態色の実装値がある | components.md Input (F-02) |
+| 最小部品 1 | Button (`Button.primary`) | 予約・検索の主導線になる | components.md Button (予約導線 CTA) |
+| 最小部品 2 | Input (`Input.default`) | 検索の条件入力に使う | components.md Input (F-02) |
 | 最小部品 3 | LanguageSwitcher | インバウンドだけにある部品で、4言語対応の核になる | components.md LanguageSwitcher (N-03・IB-i1) |
-| 代表画面部分 | TOP の検索フォーム (SearchForm) | 部品 1・2 で構成され、4言語のラベル長の差を確認できる | components.md SearchForm (F-01) |
+| 代表画面部分 | 検索フォーム (SearchForm) | 4言語のラベル長の差を確認できる | components.md SearchForm (F-01) |
 
-[観察] LanguageSwitcher は検索フォームではなく Header に置く想定であり、代表画面部分の外にある。代表画面部分を「Header + 検索フォーム」に広げるか、部品 3 を差し替えるかは合意時の論点とする。
+- [前提] 検索フォームは、条件入力 (Input) と CTA (`Button.primary` 想定) で構成されると仮定する。main ではフィールド構成が未実査であり、CTA のバリアントも記載がない (components.md SearchForm 未確定事項)
+- [事実] 検索フォームを置く画面は components.md・design.md に記載がない。本書は画面を特定しない
+
+### LanguageSwitcher の扱い (合意時に選ぶ)
+
+[事実] LanguageSwitcher は Header 内に置く想定である (components.md LanguageSwitcher・Header)。検索フォームの外にあるため、部品 3 の受入条件を代表画面部分で確認できない。
+
+| 案 | 内容 | 完了条件への適合 | 確認できる範囲 |
+| --- | --- | --- | --- |
+| A案 | 代表画面部分を「Header + 検索フォーム」に広げる | 「1か所」の解釈を広げる必要がある | 部品 1〜3 を同じ画面部分で確認できる |
+| B案 | 部品 3 を検索フォーム内の部品に差し替える | 「1か所」のまま適合する | インバウンド固有の 4言語切替は初期範囲から外れる |
 
 ## 2. 受入条件
 
-結論 [推奨]: 対象ごとに「対象言語・必要状態・レビュー者」を定める。必要状態は「必要な種類」と「値の確定状況」を分けて記録する。
+結論 [推奨]: 対象ごとに「対象言語・必要状態・レビュー者」を定める。必要状態は、必要な状態の種類と、値が確定済みかどうかを分けて書く。値が未確定の状態は判定保留とし、Design System 側の確定を待つ。
 
-| 対象 | 対象言語 | 必要状態 [推奨] | 状態の確定状況 [事実] | レビュー者 |
+### 2-1. 部品の状態
+
+状態の語彙は components.md 共通事項の固定リスト (hover / active / focus / disabled / loading / error / success) を使う。
+
+| 対象 | 対象言語 | 必要状態 [推奨] | 値の確定状況 [事実] | 未確定分の依存先 |
 | --- | --- | --- | --- | --- |
-| Button | en / cn / kr / th | 通常・hover・focus・disabled | disabled のみ確定 (不透明度 0.5)。hover は暫定 (opacity 変化)。focus は未取得 (follow-up #4) | Web部責任者・チーフデザイナー・大金 |
-| Input | en / cn / kr / th | 通常・focus・error・disabled | disabled のみ確定。focus・error は暫定値 (🚧)。必須・検証の表現は未取得 (follow-up #2) | 同上 |
-| LanguageSwitcher | en / cn / kr / th | 通常・focus・現在言語 (選択不可) | いずれも UI 実測は未取得 (🚧) | 同上 |
-| 検索フォーム | en / cn / kr / th | 入力前・入力中・エラー | フィールド構成は未実査 | 同上 |
+| Button | en / cn / kr / th | hover・focus・disabled | disabled は確定 (不透明度 0.5)。hover は暫定 (opacity 変化)。focus は未取得 | follow-up #4 |
+| Input | en / cn / kr / th | focus・error・disabled | disabled は確定。focus・error は暫定値 (🚧)。必須・検証の表現は未取得 | follow-up #2 |
+| LanguageSwitcher | en / cn / kr / th | focus | UI 実測は未取得 (🚧) | 実測待ち |
 
-共通の受入条件 [推奨]:
+- [事実] disabled の規則 (不透明度 0.5・色は変えない) は、components.md のすべての操作要素に適用される (components.md 共通事項。判断の正本は owner-decisions.md §45)
+- [観察] LanguageSwitcher の「現在の言語を選べない」表示は「選べない値」の表現に近い。「選べない値」の表現は決定されていない (components.md 共通事項)。このため必要状態に含めていない
+
+### 2-2. 画面部分 (検索フォーム) の確認場面
+
+| 確認場面 [推奨] | 対象言語 | 値の確定状況 [事実] |
+| --- | --- | --- |
+| 未入力・入力中・入力エラー | en / cn / kr / th | フィールド構成は未実査 |
+
+### 2-3. 共通の受入条件 [推奨]
 
 - 4言語すべてで、折返しと可変高によって表示が崩れない (IB-i4)
-- 意味を色だけで伝えない。エラーと押せない理由は文字を併記する (components.md 共通事項)
-- 新しく選ぶ色の組み合わせは、governance/contrast-rules.md に従って判定する
-- 表示は代表 viewport (390 / 768 / 1280 / 1440px) で確認する (services/inbound/README.md)
+- 意味を色だけで伝えない。押せない理由は文字を併記し (components.md 共通事項)、エラーも文字を併記する (components.md Input Do・A-02)
+- 新しく選ぶ色の組み合わせは governance/contrast-rules.md に従って判定する。同規約は Draft (内容レビュー待ち) である
+- 表示は代表 viewport (390 / 768 / 1280 / 1440px) で確認する (design.md §4)
+
+### 2-4. レビュー者・合意者
+
+| 役割 | 主体 | 根拠 |
+| --- | --- | --- |
+| 内容レビュー | 影響度判定の後に確定する。高 = Web部責任者・チーフデザイナー、低 = Web部レビュー担当者 | review-approval-rules.md §10 |
+| 合意者 (タスク担当) | 大金 (Notion タスク 1927 の担当者) | 2026-12-08 本人の指定。Repository 内の記録は本書が初出 |
 
 ## 3. 前提と未決事項
 
 結論 [前提]: 次の前提の上でたたき台を作った。いずれかが変われば一覧を見直す。
 
 - [事実] Service Design (上位レイヤー) は Not started である。本書は上流の方針を参照せずに作っている
-- [事実] カラースキームの実色値は未確定である (Notion タスク ID 1629 は進行中)。色に依存する受入条件の合否は、実色値の確定まで判定できない
-- [事実] 状態のうち確定しているのは disabled だけである
-- [未決] 代表画面部分に Header を含めるか (§1 観察)
-- [未決] 影響度 (高・低) とそれに応じたレビュー経路 (review-approval-rules.md §8・§10)
+- [事実] brand primary `#9E2334` は実装値として bound 済で、ブランド正値としての承認は未了である (owner-decisions.md §2 確認事項 #1)
+- [未検証] インバウンドのカラースキーム再定義は Notion タスク 1629 で進行中であり、実色値は未確定とされている。色に依存する受入条件は、実色値の確定まで判定できない
+
+| # | 未決事項 | 判断主体 |
+| --- | --- | --- |
+| U-1 | Service Design が未着手のまま、Screen Requirements に本書を置いてよいか。置かない場合の配置先 | Web部責任者 |
+| U-2 | 影響度 (高・低) とレビュー経路 (§8・§10) | Web部責任者 |
+| U-3 | LanguageSwitcher の扱い (§1 A案・B案) | 合意者・レビュー者 |
+| U-4 | 合意の記録先。owner-decisions.md の承認ログ (§16) に記録するか | Web部責任者 |
+
+- [前提] U-1 で本配置が認められた場合、マージする PR で services/inbound/README.md と screen-requirements/README.md の状態欄も更新する
 
 ## 4. 対象外
 
 - 環境・手順の確認と更新 (G3-5 で扱う)
-- 実色値・トークン値・Component 定義の変更 (Design System レイヤーの改定経路で扱う)
+- 実色値・トークン値・Component 定義の変更、状態の値の確定 (Design System レイヤーの改定経路で扱う)
 - 実装コード
+
+## 5. 合意記録
+
+| 項目 | 内容 |
+| --- | --- |
+| 合意日 | 未 |
+| 合意者 | 未 |
+| 影響度と判定者 | 未 |
+| 内容レビュー者 | 未 |
+| 記録先 | 未 (U-4) |
+| 合意後も残る未決事項 | 未 |
 
 ---
 
@@ -73,3 +119,4 @@
 | 日付 | 変更内容 | 変更者 |
 | --- | --- | --- |
 | 2026-12-08 | たたき台を作成 (未レビュー・未合意) | Claude |
+| 2026-12-08 | 独立監査の指摘を反映。根拠のない記述 (「唯一の部品」・TOP・フォーム構成) を削除または前提へ移した。レビュー者を §10 に合わせた。未決事項 U-1〜U-4・A案/B案・合意記録欄を追加し、状態の語彙を固定リストに揃えた | Claude |

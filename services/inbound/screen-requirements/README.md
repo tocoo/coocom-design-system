@@ -20,9 +20,11 @@
 
 ## 現在の状態
 
-Status: Not started
+Status: Draft
 
-成果物は存在しない。画面仕様・情報設計 (IA) などの具体内容は未決であり、本 README では推測して記載しない。
+- [inbound-initial-scope.md](inbound-initial-scope.md) — 初期範囲一覧 (最小部品・代表画面部分・受入条件) のたたき台。未レビュー・未合意
+
+Service Design が未着手のまま本領域に置くことは、Web部責任者の判断による (2026-12-09・[governance/owner-decisions.md](../../../governance/owner-decisions.md) §52)。上記以外の画面仕様・情報設計 (IA) などの具体内容は未決であり、本 README では推測して記載しない。
 
 ## 上位・下位レイヤーとの関係
 
@@ -31,4 +33,4 @@ Status: Not started
 
 ## 未決事項
 
-本領域の成果物は未決である。未決事項は未決として扱うこと。
+初期範囲一覧 (上記) は未合意のたたき台であり、その未決事項は同文書 §3 に記載する。それ以外の本領域の成果物は未決である。未決事項は未決として扱うこと。

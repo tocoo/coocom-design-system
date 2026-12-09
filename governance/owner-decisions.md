@@ -2260,6 +2260,25 @@ WCAG 2.x 標準式により算出。不透明度 0.5 を白地 (`#FFFFFF`) の�
 
 ---
 
+## 52. インバウンド (inbound) の初期範囲一覧を、Service Design が未着手のまま Screen Requirements に置くことの現在判断の記録
+
+- 種別: [Issue #223](https://github.com/tocoo/coocom-design-system/issues/223) の未決事項 U-1 について、Web部責任者が示した現在判断の記録。§1〜§51 とは独立した記録であり、混同しない。
+- **適用範囲は inbound の Screen Requirements のみ。** travel・rental-car へは適用しない。
+- 規約: 恒久 Decision ID・ADR・新しい正式 Status・Phase・Gate は採番・作成・新設しない。GitHub の approval・merge を判断・設計承認と同一視しない。承認済みの [review-approval-rules.md](review-approval-rules.md) 本体は改定しない。
+
+| 項目 | 内容 |
+| --- | --- |
+| 判断 | **Service Design が未着手 (`Status: Not started`) のまま、初期範囲一覧のたたき台 [`services/inbound/screen-requirements/inbound-initial-scope.md`](../services/inbound/screen-requirements/inbound-initial-scope.md) を Screen Requirements に置いてよい** |
+| 判断日 | 2026-12-09 |
+| 判断主体 | Web部責任者 |
+| 示した選択肢 | 「置いてよい」「置かない (screen-requirements/ 以外へ移す)」「今は決めない (merge しない)」 |
+| 取得時に示した事実 | `services/inbound/README.md` が「未着手の領域について、要求・仕様を推測して記載しないこと」と定めていること。置く場合は README 2 件の状態欄も同じ PR で更新すること |
+| 判断の結果として行った変更 | リポジトリ直下 `README.md` §8・`services/inbound/README.md`・`services/inbound/screen-requirements/README.md` の現況記述を、Screen Requirements に Draft のたたき台 1 件がある状態へ更新した |
+| 決定しないこと | 一覧の内容の合意 (Issue #223 の完了条件)・影響度 (U-2)・LanguageSwitcher の扱い (U-3)・合意の記録先 (U-4)。本判断は、たたき台の内容を承認するものではない |
+| 影響度 (§8) | 未判定。U-2 の判定対象に含める |
+
+---
+
 ## 変更履歴
 
 | 日付 | 変更内容 | 変更者 |
@@ -2334,3 +2353,4 @@ WCAG 2.x 標準式により算出。不透明度 0.5 を白地 (`#FFFFFF`) の�
 | 2026-11-12 | Task 009-85R の記述是正 (2 回目): 判断レビュー 2 回目 (final-reviewer・2026-11-12・ローカルで実行) の指摘に対応。§49-3 の Y-6 に範囲の限定 (認証の完了画面はカード 400px のまま・法人向けは対象外・components.md の用途を広げる) を補い、Y-8 (h1 と h1 のリード文は本文に数えない) を追加し、Y-5 の定義文を design.md と揃え、Y-2 の一般化の削除を記した。49-1 に ⑤ (components.md の変更)、49-2 に Y-5〜Y-8 の時系列、49-4 に部品の値の列挙を補った | Claude Code |
 | 2026-11-24 | Task 009-86: §50「スポット用の塗りボタン `Button.spot` (砂色 `#dcd3b2`) の色とバリアントの定義 (travel)」を §1〜§49 と分離して追加 ([Issue #217](https://github.com/tocoo/coocom-design-system/issues/217))。改訂着手の設計承認 (50-1)・影響度 = 高 (50-2)・現在判断 Z-1〜Z-3 (50-3)・決定しないこと (50-4) を記録した。承認済みの review-approval-rules.md 本体は改定していない | Claude Code |
 | 2026-11-26 | Task 009-87: §51「文書レベルの見出しのサイズを推奨値とし、`h2` 24px・`h3` 20px・`h4`〜`h6` 16px を幅によらない 1 値にする (travel / rental-car)」を §1〜§50 と分離して追加 ([Issue #219](https://github.com/tocoo/coocom-design-system/issues/219))。改訂着手の設計承認 (51-1)・影響度 = 高 (51-2)・現在判断 AA-1〜AA-5 (51-3)・置き換える既存の判断 (51-4)・決定しないこと (51-5) を記録した。 | Claude Code |
+| 2026-12-09 | §52「インバウンド (inbound) の初期範囲一覧を、Service Design が未着手のまま Screen Requirements に置くことの現在判断の記録」を §1〜§51 と分離して追加 ([Issue #223](https://github.com/tocoo/coocom-design-system/issues/223)・PR #222)。U-1 の判断 (置いてよい・Web部責任者・2026-12-09) を記録した。影響度は未判定 (U-2)。承認済みの review-approval-rules.md 本体は改定していない | Claude Code |

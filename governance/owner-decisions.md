@@ -2279,6 +2279,60 @@ WCAG 2.x 標準式により算出。不透明度 0.5 を白地 (`#FFFFFF`) の�
 
 ---
 
+## 53. 副ボタン `Button.secondary` の枠・hover・役割の定義と、3 番目のボタン `Button.tertiary` の新設 (travel) — 改訂着手の設計承認・影響度・現在判断の記録
+
+- 種別: 副ボタンの枠・hover・役割について、Web部責任者が示した改訂着手の設計承認・影響度判定・現在判断の記録 ([Issue #224](https://github.com/tocoo/coocom-design-system/issues/224)・Task 009-88)。§1〜§52 とは独立した記録であり、混同しない。
+- **適用範囲は国内宿泊 (travel) のみ。** rental-car・inbound へは自動適用しない。
+- 規約: 恒久 Decision ID・ADR・新しい正式 Status・Phase・Gate は採番・作成・新設しない。GitHub の approval・merge を判断・設計承認と同一視しない。承認済みの [review-approval-rules.md](review-approval-rules.md) 本体は改定しない。
+
+### 53-1. 改訂着手の設計承認 (§9・§20)
+
+| 項目 | 内容 |
+| --- | --- |
+| 承認対象 | ①travel `semantic.travel.json` の `color.action.secondary.text` の参照先の変更 (`gray.900` → `color.brand.primary`) と `border` / `hoverBg` / `hoverText` / `hoverBorder` の追加、②travel `components.md` の `Button.secondary` の枠・hover・太字・役割の明記、「戻る」に `Button.text` を用いる規則の追加 (**この規則は 53-3 BB-2 で取り下げた**)、`ErrorPage` / `CompletionPanel` の未確定事項の解消、③travel `design.md` のコントラスト比と変更履歴、④travel 見本ページの再生成と hover の見本の追加、⑤本記録。承認の取得時は `primitive.travel.json` を変更しないとしていた。承認の後に、Web部責任者の指示 (53-3 BB-2・BB-3) により ⑥`Button.tertiary` の新設 (semantic 5 件・variant 語彙への追加・`ErrorPage` の副の操作の変更) と ⑦`color.palette.gray.650` の追加を加えた。次の変更は承認の取得時に示しておらず、記述を整合させるために記録者が加えた: `components.md` 共通事項の hover の暫定参照から `Button.secondary` を除く記述、`design.md` §2 の用途表への行の追加と §2.2・§7 の hover の記述の整合、見本ページの `secondary` の文言・説明・トークン一覧・枠と hover の行の変更、`semantic.travel.json` の `$meta.basedOn` への記録と `color.action.secondary.bg` / `text` の説明・注記の書き換え、`components.md` の `Button` への実装の現状・面ごとの境界の値・`primary` の hover が未反映である旨の記載、`tertiary` の追加に伴う列挙の更新 (CTA の強弱階層・`spot` と `OverlayTrigger` の Don't・`CompletionPanel` の操作・見本ページの見本とトークン一覧とバリアントの語数) |
+| 承認種別 | **改訂着手承認** ([review-approval-rules.md](review-approval-rules.md) §9・§20) |
+| 承認日 | 2026-12-25 |
+| 承認主体 | Web部責任者 |
+| 取得の経緯 | 変更計画を示して着手の可否を問い、「Issue切ってから」の回答を得た。Issue #224 を起票した後に着手した |
+| 契機 | `Button.secondary` に枠の定義が無く、実装の共通の枠 `#CCCCCC` は白面上 1.61:1 で [contrast-rules.md](contrast-rules.md) の役割 4 (3:1) に届かない。実装 (`tocoo/tocoo_travel` #7538) の未 merge のブランチ `feature/7538` では、3 つのスタイルシート (説明ページ・診断・料金シミュレーター) が文字用の `color.text.mutedStrong` を借りて枠を上書きしていた |
+| 適用範囲 | travel のみ |
+
+### 53-2. 影響度 (§8)
+
+| 項目 | 内容 |
+| --- | --- |
+| 影響度 | **高** (判定者 = Web部責任者・判定日 2026-12-25・本件について明示取得) |
+| 必要レビュー主体 | [review-approval-rules.md](review-approval-rules.md) §10 の影響度・高の既定 = **Web部責任者およびチーフデザイナー**。いずれか一方のレビューのみで内容レビュー完了・反映確定として扱わない (同 §10・§11) |
+| 判定理由 | semantic トークンの追加 4 件と参照先の変更 1 件、および規範規則の新設 (判定時は「戻る」に `text` を用いる規則。後に取り下げ、53-3 BB-2 の規則に替えた) を含む。同 §8 の編集的訂正 carve-out は token 値・設計内容に影響する変更を除外しており、本件に適用しない。§50-2・§51-2 で同じ性質の変更を高と判定した前例に揃う |
+| 判定時の対象 | 53-1 の承認対象 ①〜④、BB-1、変更前の BB-2 (「戻る」に `text` を用いる)。⑥・⑦ と `design.md` §2.2・§7 の整合は判定の後に加えた。既に最も高い区分であり判定の結論は変わらない、というのは記録者の推定である |
+
+### 53-3. 取得した現在判断 (2026-12-25)
+
+| 記号 | 判断 | 内容 |
+| --- | --- | --- |
+| BB-1 | **枠 = 主色 `#2C50C8` 2px、文字 = 主色・太字、面 = 白。hover は面 `#E8EDFB`・枠と文字 `#2340A6`** | 示した選択肢: 「主色の枠 2px (推奨)」「主色の枠 1px (色と hover は同じ)」「追加する青 `#5D77D7` の枠 2px・黒い文字 (hover で枠が主色)」。通常・hover・押せない状態を、主ボタンと並べた比較ページで示した。選択肢の直前の本文で示した推奨理由: 塗りが主ボタンだけになり優先順位が分かること、通常の面が白で hover と見間違えないこと、枠が 3:1 を満たすこと。不利益として示した点: 既存の青だけでまかなうため、青の追加が無くなること |
+| BB-2 | **`secondary` は 2 番目に押してほしい誘導に用いる。従前の副ボタンの見た目を一段下げ、「戻る」など誘導ではない副の操作に用いる (`Button.tertiary`)。主の操作は「戻る」であっても `primary` のままとする** | 初めに「誘導」と「戻る」の見た目を分けるかを問い、「分ける (推奨)」「分けない」から「分ける」を得た。Web部責任者が示した想定用途 (進む・戻る / 無料会員を優先し有料会員をその次にする誘導) を受けて問うた。取得時に示した事実: 実装では有料会員登録と「前の画面に戻る」がどちらも `secondary` であること。この時の選択肢は「戻る」に既存の `Button.text` を用いる内容だったが、**示した件数が誤っていた** (「戻る」は 2 か所と示したが、`mypage-btn` 等の別名のボタンを含めると約 49 か所と、エラー画面の副の操作 11 件)。マイページの「戻る」を `secondary` とした実装側の決定 (`tocoo/tocoo_travel` #7211 の D1) も示していなかった。実数を示して問い直し、「手順を 1 つ戻る操作だけを `text` にし、別のページへ戻る操作は `secondary` のままにする」案は「意味が違うからダメです」、「別のページへ戻る操作を `text` または `ghost` にする」案は「それもダメ」の回答であった。その後「現在の副ボタンを格下げして」の指示を受けた。バリアント名 `tertiary` は記録者が付け、比較ページと併せて示した。主の操作が「戻る」の画面を `primary` のままとする点は、比較ページの完了画面の例 (`primary` = マイページトップへ戻る・`tertiary` = 会員情報編集へ戻る) で示した。直後の報告で「戻る」はすべて 3 番目と伝えたのは誤りで、後に訂正した |
+| BB-3 | **`tertiary` の枠は `#8E8E8E` (`gray.650` を新設)・1px。hover は面 `#F5F5F5`・枠 `#212121`** | 示した選択肢: 「濃い灰色 `#616161` (推奨)」「今のまま `#CCCCCC` (3:1 に届かない例外として記録する)」。回答は「ギリギリクリアできる色に」。白・`#F9F9F9`・`#F5F5F5` の 3 面とも 3:1 を満たす最も薄い無彩色を計算して `#8E8E8E` とした (`#F5F5F5` 上 3.01:1。1 段薄い `#8F8F8F` は 2.97:1)。hover は「濃い灰色」の案として示したものを用いた |
+
+- **royal への色の追加は行わない。** 依頼時の前提は royal の段階に 1 色を追加することであった。枠に用いる青、枠の無い塗り (淡い青・濃い青・色相や鮮やかさを変えた色)、影を付ける案を比較ページで順に検討し、塗りの案はいずれも採られなかった (示された理由: hover 中に見える・押せそうに見えない・どちらが優先か分からない・副ボタンだけに影があるのは望ましくない)。その後「枠線で検討」の指示を受け、BB-1 で既存の主色を用いる案が選ばれた。サブスキーム (indigo) への段階の追加も不要になった。
+- コントラスト (事実・本 Repository の primitive 値から WCAG 2.x の式で算出): 通常の枠・文字 × 白 = 6.80:1、枠 × `#F9F9F9` = 6.46:1、枠 × `#F5F5F5` = 6.24:1、hover の文字・枠 × hover の面 = 7.62:1。
+- `color.action.secondary.text` は TVL-0003 (Q2 解消) により `gray.900` で確定していた。BB-1 はこの参照先だけを置き換え、`color.text.strong` 等の扱いは変えない。
+- 広げる既存の判断: §16 の CTA の強弱階層と §50-3 Z-3 の「強弱階層の代わりにしない」に挙げた語の並びに、travel に限り `tertiary` を加えた (`secondary` の次に置いたのは「格下げ」の指示による記録者の整理である)。両判断のその他の内容は変えない。
+- `components.md` の「語彙外の新設は ADR 必須」については、§50-3 Z-1 の前例に倣い BB-2 の判断を根拠とした。この扱いを個別には問うていない。
+- 砂色・inverse 面に置く場合も `secondary` の枠の色を変えない扱いは、着手の可否を問う際に変更計画の一部として示した (個別の判断としては取得していない)。値は travel `components.md` `Button` が正。
+
+### 53-4. 本記録が決定しないこと
+
+- **実装への反映** (`secondary` の新しい見た目、誘導以外の `secondary` の `tertiary` への置き換え、#7538 の上書きの撤去)。範囲・順序・期限は実装 Repository 側の課題である。[事実] `tocoo/tocoo_travel` `origin/master` `91a5217f7` の `src` で、`secondary` のボタンは 81 か所 (`ds-btn` 42・`mypage-btn` 36・その他 3) あり、誘導以外にも用いている。**`tertiary` への置き換えより先に `secondary` の見た目やトークンを替えると、「戻る」なども青くなる。** 着手の可否を問う際に示した総数 42 は `ds-btn` だけの数であった。
+- **`tertiary` を砂色・主色の淡い面に置く場合の境界の示し方** (2.18:1・2.80:1)。
+- **`tertiary` と `ghost` の使い分けと強弱の順**。
+- **`secondary` の focus の意匠** (フォーカスの輪と枠が同じ `#2C50C8`)。
+- **active・loading の意匠** (follow-up #4)。
+- **rental-car・inbound への適用**。
+- **恒久 Decision ID・ADR・正式 Status・Phase・Gate の採番・作成・新設**。
+
+---
+
 ## 変更履歴
 
 | 日付 | 変更内容 | 変更者 |
@@ -2354,3 +2408,4 @@ WCAG 2.x 標準式により算出。不透明度 0.5 を白地 (`#FFFFFF`) の�
 | 2026-11-24 | Task 009-86: §50「スポット用の塗りボタン `Button.spot` (砂色 `#dcd3b2`) の色とバリアントの定義 (travel)」を §1〜§49 と分離して追加 ([Issue #217](https://github.com/tocoo/coocom-design-system/issues/217))。改訂着手の設計承認 (50-1)・影響度 = 高 (50-2)・現在判断 Z-1〜Z-3 (50-3)・決定しないこと (50-4) を記録した。承認済みの review-approval-rules.md 本体は改定していない | Claude Code |
 | 2026-11-26 | Task 009-87: §51「文書レベルの見出しのサイズを推奨値とし、`h2` 24px・`h3` 20px・`h4`〜`h6` 16px を幅によらない 1 値にする (travel / rental-car)」を §1〜§50 と分離して追加 ([Issue #219](https://github.com/tocoo/coocom-design-system/issues/219))。改訂着手の設計承認 (51-1)・影響度 = 高 (51-2)・現在判断 AA-1〜AA-5 (51-3)・置き換える既存の判断 (51-4)・決定しないこと (51-5) を記録した。 | Claude Code |
 | 2026-12-09 | §52「インバウンド (inbound) の初期範囲一覧を、Service Design が未着手のまま Screen Requirements に置くことの現在判断の記録」を §1〜§51 と分離して追加 ([Issue #223](https://github.com/tocoo/coocom-design-system/issues/223)・PR #222)。U-1 の判断 (置いてよい・Web部責任者・2026-12-09) を記録した。影響度は未判定 (U-2)。承認済みの review-approval-rules.md 本体は改定していない | Claude Code |
+| 2026-12-25 | Task 009-88: §53「副ボタン `Button.secondary` の枠・hover・役割の定義と、3 番目のボタン `Button.tertiary` の新設 (travel)」を §1〜§52 と分離して追加 ([Issue #224](https://github.com/tocoo/coocom-design-system/issues/224))。改訂着手の設計承認 (53-1)・影響度 = 高 (53-2)・現在判断 BB-1〜BB-3 (53-3)・決定しないこと (53-4) を記録した。承認済みの review-approval-rules.md 本体は改定していない | Claude Code |

@@ -11,7 +11,7 @@
 ## 共通事項
 
 - [事実] 状態の固定リスト: `hover / active / focus / disabled / loading / error / success` (命名規則§2)。追加は ADR 必須
-- [事実] ボタン状態 (hover/active/focus) は宿泊で未取得 (follow-up #4 / TVL-0008)。**`disabled` は Task 009-79 で確定した** (下記)。全 Component の hover は「opacity 変化 (≈0.85)」を暫定参照とし `🚧 暫定` を付す。**ただしリンクの hover は対象外** — リンクは `design.md` §2.2 が定める色変更 (`{color.text.linkHover}`) を用い、`opacity` を状態表現に使わない (確定値のため `🚧 暫定` を付さない)
+- [事実] ボタン状態 (hover/active/focus) は宿泊で未取得 (follow-up #4 / TVL-0008)。**`disabled` は Task 009-79 で確定した** (下記)。全 Component の hover は「opacity 変化 (≈0.85)」を暫定参照とし `🚧 暫定` を付す。**`Button.secondary`・`Button.tertiary` の hover は対象外** — 専用の色を定めた (`Button` の「状態」・Task 009-88)。**リンクの hover も対象外** — リンクは `design.md` §2.2 が定める色変更 (`{color.text.linkHover}`) を用い、`opacity` を状態表現に使わない (確定値のため `🚧 暫定` を付さない)
 - [事実] フォーカスは `outline` ベースで `{color.focus.ring}` を使用 (命名規則§8)
 - [決定] **押せない状態 (`disabled`) は、要素全体の不透明度を `{disabled.opacity}` (0.5) にする** (Web部責任者判断 2026-09-19・正本 = [../../../governance/owner-decisions.md](../../../governance/owner-decisions.md) §45)。**色・面・枠のトークンは差し替えない** — 押せない状態専用の色を新設せず、既定状態の意匠をそのまま薄くする。カーソルは `not-allowed` とする。本規則は `Button` に限らず、本書のすべての操作要素の `disabled` に適用する
 - [決定] **押せない理由は色・状態だけで伝えない。** 押せないことに理由がある場合 (未同意・未入力・在庫なし等) は、その理由を**文字で併記する** (`design.md` §2 / WCAG 2.2 AA)。不透明度の低下だけで理由を伝えたものとして扱わない
@@ -39,7 +39,7 @@
 - [事実] 見出しは**文書レベル (h1〜h6) と Component の見出しで同一トークン群 `{font.heading.*}` を共用する**。割当 (**推奨値** = h1 2.5rem (1024px 以上)・2rem (1024px 未満) / h2 1.5rem / h3 1.25rem / h4〜h6 1rem (h2〜h6 は幅によらず 1 値)・ウェイト `{font.heading.weight}` 700・行間 `{font.heading.lineHeight}` 1.3。Task 009-87 で改定) は `design.md` §3.1 が正。推奨値と異なる段は、実寸が 4 の倍数である段であれば承認を要しない (§3.1)。文書レベルの見出しに `typography.size` の `sm` 14px・`lg` 18px を用いるには承認を要する (`sm` は下記 `label.*` の器トークンで用いる段であり本規則の対象外)。Component が文書レベルの既定から外れる値を必要とする場合は**当該 Component の項へ明示的に記載する** (暗黙の上書きを認めない)。明朝 `{font.display.family}` は Display/Hero/特集/詳細施設名で明示的に選択する書体であり見出しの既定ではない
 - [事実] リンクは色 `{color.text.link}` (= 主色・TVL-0011) に加え、状態ごとの文字色 (hover = `{color.text.linkHover}` / active = `{color.text.linkActive}` / visited = 専用色を設けず `{color.text.link}` を維持 / focus = `{color.focus.ring}` の `outline`) を使用する。**文中リンクには下線を付し、hover で下線を外さない**。standalone なリンク (カード全体リンク・ナビゲーション項目・パンくず) への下線の既定は未判定であり、状態ごとの文字色は対象を限定せず適用される。**リンクの状態表現に `opacity` を用いない** — 上記の「全 Component の hover は opacity 変化 (≈0.85) を暫定参照」からリンクを除外している。正は `design.md` §2.2
 - [事実] **未入力状態の案内文字** (`input` / `textarea` の `::placeholder`・Select の未選択値・その他の入力フィールドの未入力表示) の文字色は `{color.text.muted}` (#9E9E9E・白背景 **2.68:1**・**AA 未達を明示**) に統一する。**UI の種別で限定しない**。未入力であることを色だけで伝えず文言が担う。案内文字を必須項目・ラベル・エラーメッセージ・入力形式の説明の代替として用いない。正は `design.md` §2.3 (Task 009-71)
-- [事実] variant 語彙は `primary / secondary / ghost / campaign / text` の5語で確定 (GOV-0002)。語彙外の新設は ADR 必須。**travel では `spot` (スポット用の塗りボタン) を加えた** (rental-car・inbound へは自動適用しない。ADR 正本は未作成のため、Web部責任者判断 2026-11-24 を根拠とする。正本 = [../../../governance/owner-decisions.md](../../../governance/owner-decisions.md) §50・Task 009-86)。**travel の Button 実装は5語 (primary/secondary/ghost/text/spot)**— campaign (accent 塗りボタン) は廃止 (TVL-0012)、accent を**面**として持つのはバッジ/割引ラベルに限る (Card badge)。**accent を文字色として明色面に置くことは禁じていない** ([design.md](design.md) §2.1 代替規則 3 の 2 通り = 役割 2 / 役割 3 に限る)
+- [事実] variant 語彙は `primary / secondary / ghost / campaign / text` の5語で確定 (GOV-0002)。語彙外の新設は ADR 必須。**travel では `spot` (スポット用の塗りボタン) を加えた** (rental-car・inbound へは自動適用しない。ADR 正本は未作成のため、Web部責任者判断 2026-11-24 を根拠とする。正本 = [../../../governance/owner-decisions.md](../../../governance/owner-decisions.md) §50・Task 009-86)。**`tertiary` (3 番目のボタン) も travel に限り加えた** (Web部責任者判断 2026-12-25・同 §53・Task 009-88)。**travel の Button は6語 (primary/secondary/tertiary/ghost/text/spot)**— campaign (accent 塗りボタン) は廃止 (TVL-0012)、accent を**面**として持つのはバッジ/割引ラベルに限る (Card badge)。**accent を文字色として明色面に置くことは禁じていない** ([design.md](design.md) §2.1 代替規則 3 の 2 通り = 役割 2 / 役割 3 に限る)
 - [事実] 未着手 Component: Toast / Pagination (番号付き) / Badge (単体)。本仕様に含めない。**Stepper / Table / Accordion / Empty state は Task 009-81 で定義済みへ移した** (実装にあって定義の無かった部品 14 種を実装の値で定義・[../../../governance/owner-decisions.md](../../../governance/owner-decisions.md) §46。Pagination は前後送りだけを `Pager` として定義し、番号付きは未着手に残す)。**Select は Task 009-68・Tabs は Task 009-69 で定義済みへ移した**。Task 009-69 / 009-70 ではあわせて、実装に存在しながら未着手一覧に載っていなかった 10 件 (Checkbox / Radio・OptionRow・NavigationRow・Chip・OverlayTrigger・DateRangeCalendar・AvailabilityCalendar・RangeSlider・Skeleton・StickyBar) を新規に定義した。**Pagination / Badge (単体) / Stepper / Empty state は依頼元 (2026-08-03・依頼 D) の指摘で受理した** (Task 009-39・受理と分類のみ。仕様定義は別 Task)。Tabs / Select は従来から未着手として記載済み。各 Component の実体データ・実装実査の有無は Component ごとに異なる (Task 009-39 の時点では `Pagination` / `Stepper` / `Empty state` は全文検索 0 件・従来の未着手一覧にも不在だった / Badge は `Card.slot.badge` としてスロット規則が定義済みだが Card 外で使う単体 Component は未定義)
 - [事実] **Badge (単体) Component の切り出し境界** (Task 009-39): 既に定義済みの `Card.slot.badge` (角丸 `{radius.badge}`・面と文字色の (a)(b) 分岐・割引ラベルの面色・Do / Don't = `design.md` §2.1 が正) と、単体 Component として追加で必要になる範囲 (Card 外での配置・サイズ段階・操作可能な場合の扱い) を分離する。**操作可能なバッジは badge ではなく action 系 Component として扱う**既存の境界 (共通事項) は再定義しない
 - [事実] 依頼 D の新規 Component (Pagination / Badge (単体) / Stepper / Empty state) の**定義工程への着手は Web部責任者判断 2026-08-03 で可** (正本 = `governance/owner-decisions.md` §15)。ただし着手可は改訂着手の可否 (`governance/review-approval-rules.md` §9) であり、Component 仕様・variant 語彙 (GOV-0002)・状態固定リスト (命名規則§2) の新設ではない。依頼 D の新規 Component は Work Order 6 の 12 候補 (alignment 候補) とは別であり、同 Work Order 6 の「12 候補は現時点では開始できない」は不変
@@ -52,26 +52,36 @@
 - 用途: 画面内の操作起点。予約導線の主 CTA・補助操作
 - バリアント:
   - `Button.primary` — bg `{color.action.primary.bg}` (主色=ロイヤル) / 文字 `{color.action.primary.text}` / 角丸 `{radius.action}` (pill)
-  - `Button.secondary` — 白CTA (名称は GOV-0002 で正式確定)。bg `{color.action.secondary.bg}` / 文字 `{color.action.secondary.text}` / pill。実測 (bg白・#212121・999px)
+  - `Button.secondary` — 2 番目に押してほしい誘導 (例: 無料会員登録が `primary` のときの有料会員登録)。名称は GOV-0002 で正式確定。bg `{color.action.secondary.bg}` (白) / 枠 `{border.width.thick}` (2px) × `{color.action.secondary.border}` (主色 `#2C50C8`) / 文字 `{color.action.secondary.text}` (主色 `#2C50C8`・6.80:1)・太字 (700) / pill。正は [../../../governance/owner-decisions.md](../../../governance/owner-decisions.md) §53 (Task 009-88)
+  - `Button.tertiary` — 誘導ではない副の操作。「戻る」(前の画面へ戻る・別のページへ戻る。「トップページへ」のように「戻る」の語が無いものを含む)・条件の変更・同意書の表示など。その画面の主の操作は、「戻る」であっても `primary` を用いる。従前の `secondary` の見た目を一段下げたもの。bg `{color.action.tertiary.bg}` (白) / 枠 `{border.width.thin}` (1px) × `{color.action.tertiary.border}` (`#8E8E8E`) / 文字 `{color.action.tertiary.text}` (`#212121`・16.10:1)・通常の太さ (400) / pill。正は同 §53 (Task 009-88)
   - `Button.ghost` — 透明地 + `{color.text.strong}` 枠/文字。特集を見る等の低強調ナビ
   - `Button.text` — 透明地 + `{color.text.link}` (=主色・TVL-0011)。キャンセル・ログイン等の低強調テキスト操作
   - `Button.spot` — スポット用の塗りボタン。bg `{color.action.spot.bg}` (砂色 `#DCD3B2`) / 文字 `{color.action.spot.text}` (`#212121`・10.74:1) / pill。主色 (`primary`) より目立たせず、全体のトーンから外れることで目に留める入口に限る (下記 Do / Don't)。寸法 (高さ・角丸) は他のバリアントと同じ (Issue #217 の記載による)。文字サイズは `{typography.size.sm}` (ヘッダーの他のボタンと並ぶため・Owner 決定 2026-11-13・Issue #217 の記載による)。正は [../../../governance/owner-decisions.md](../../../governance/owner-decisions.md) §50 (Task 009-86)
   - （campaign バリアントは廃止―TVL-0012。特集/セールの accent は Card のバッジ/割引ラベル等の「点」でのみ使用）
 - サイズ: 最小の高さ `{size.tapTarget.commit}` (**区分 A 確定・遷移** = 48px / 1024px 以上 40px。押すと遷移・送信が走るため)
 - 状態:
-  - hover: 🚧 暫定 opacity 変化 (navy 暗色未抽出)。`Button.spot` も同じ暫定参照に従い、専用の hover 色を設けない (§50)。`Button.text` は文字色に `{color.text.link}` を用いるが、**その hover を `{color.text.linkHover}` と同一視しない** — `design.md` §2.2 はリンク要素の規則であり、ボタンの hover は共通事項の暫定参照に従う (hover 以外の状態一式は follow-up #4 で未取得)
+  - hover (`Button.secondary`): 面 `{color.action.secondary.hoverBg}` (`#E8EDFB`) / 枠 `{color.action.secondary.hoverBorder}` / 文字 `{color.action.secondary.hoverText}` (いずれも `#2340A6`・面上 7.62:1)。枠の太さと不透明度は変えない
+  - hover (`Button.tertiary`): 面 `{color.action.tertiary.hoverBg}` (`#F5F5F5`) / 枠 `{color.action.tertiary.hoverBorder}` (`#212121`)。文字の色・枠の太さ・不透明度は変えない
+  - hover (`secondary`・`tertiary` 以外): 🚧 暫定 opacity 変化 (navy 暗色未抽出)。`primary` は semantic に `{color.action.primary.hoverBg}` (`#2340A6`・bound) を持つが、本項へは未反映である (Task 009-88 では扱わない)。`Button.spot` も同じ暫定参照に従い、専用の hover 色を設けない (§50)。`Button.text` は文字色に `{color.text.link}` を用いるが、**その hover を `{color.text.linkHover}` と同一視しない** — `design.md` §2.2 はリンク要素の規則であり、ボタンの hover は共通事項の暫定参照に従う (hover 以外の状態一式は follow-up #4 で未取得)
   - disabled: 要素全体の不透明度を `{disabled.opacity}` (0.5) にする。面・文字・枠の色は変えない。カーソルは `not-allowed` (共通事項)。押せない理由は文字で併記する
   - active / loading: 🚧 未取得。focus は `{color.focus.ring}` outline を暫定適用
 - Do / Don't:
-  - Do: CTA の優先度は `primary` / `secondary` / `ghost` / `text` の強弱階層で表現する。**主 CTA の個数制約は設けない** (Web部責任者判断 2026-08-03・依頼 E-5。従来の「1 画面の主 CTA は `primary` 1 つに絞る」を撤回。正本 = `governance/owner-decisions.md` §16)。繰り返し要素 (検索結果カード等) 内で各項目が `primary` を持つことを妨げない
+  - Do: CTA の優先度は `primary` / `secondary` / `tertiary` / `ghost` / `text` の強弱階層で表現する。**主 CTA の個数制約は設けない** (Web部責任者判断 2026-08-03・依頼 E-5。従来の「1 画面の主 CTA は `primary` 1 つに絞る」を撤回。正本 = `governance/owner-decisions.md` §16)。繰り返し要素 (検索結果カード等) 内で各項目が `primary` を持つことを妨げない
+  - Don't: 「戻る」に `secondary` を用いない — `secondary` は誘導に限る。主の操作である「戻る」は `primary`、それ以外の「戻る」は `tertiary` を用いる (§53)
   - Do: 実装は Semantic のみ参照する
   - Do: `spot` は、全体のトーンから外れることで「邪魔をしないようにしつつ目に留める」スポット的な利用に限る。同じ画面に置く `spot` は 1 つの行き先への入口だけにする (同じ入口を置き場ごとに繰り返すことは妨げない・§50)
-  - Don't: `spot` を CTA の強弱階層 (`primary` / `secondary` / `ghost` / `text`) の代わりに使わない。行き先の異なる `spot` を同じ画面に並べない
+  - Don't: `spot` を CTA の強弱階層 (`primary` / `secondary` / `tertiary` / `ghost` / `text`) の代わりに使わない。行き先の異なる `spot` を同じ画面に並べない
   - Don't: 砂色 (`{color.action.spot.bg}`) を文字色・枠線に使わない (白地 1.50:1・[design.md](design.md) §2.1)
   - Don't: accent (`{color.accent.campaign}`) をボタン塗りに使わない (accent を**面**として持つのはバッジ/割引ラベル等に限る・TVL-0012)。**文字色としての使用の可否は [design.md](design.md) §2.1 代替規則 3 による** (役割 2 / 役割 3 に限り許可・AA 未達を明示)
   - Don't: `--primary:#007bff` (Bootstrap 残骸) を参照しない
-- 関連トークン: `color.action.*` / `radius.action` / `color.focus.ring` / `motion.transition.*` / `{disabled.opacity}`
-- 未確定事項: 状態一式 (follow-up #4)・サイズ段階 sm/md/lg の実測なし (暫定 md のみ)
+- `secondary` の枠の色は、置く面によって変えない。面ごとの境界の値は次のとおり (本 Repository で WCAG 2.x 標準式により計算)
+  - 白 `#FFFFFF` / `#F9F9F9` / `#F5F5F5` — 枠と背景の差が 6.80:1 / 6.46:1 / 6.24:1
+  - 砂色 `#DCD3B2` — 枠と背景の差が 4.53:1
+  - inverse 面 `#212121` — 枠と背景の差は 2.37:1 で 3:1 に届かないが、白い面と背景の差 (通常 16.10:1・hover 13.75:1) が境界を示す。この面では枠は境界を担わない
+- `tertiary` の枠と背景の差は 白 3.28:1 / `#F9F9F9` 3.11:1 / `#F5F5F5` 3.01:1 / inverse 面 `#212121` 4.91:1 (hover は枠が面と同色になり、面の差 14.77:1 が境界を示す)。砂色 `#DCD3B2` では 2.18:1・主色の淡い面 `#E8EDFB` では 2.80:1 で 3:1 に届かないため、境界の示し方が決まるまでこの 2 面には置かない (同計算)
+- [事実] 実装 (`tocoo/tocoo_travel` `origin/master` `91a5217f7`・`button_s_global.scss`) の `.ds-btn--secondary` は、枠が 1px × `{color.border.default}` (`#CCCCCC`・白面上 1.61:1)、文字が `#212121`・ウェイト 400 (共通の `.ds-btn` は 700)、hover が面だけ `{color.surface.subtle}` である。これは本節の `tertiary` のもとになった見た目である。本節の値への追随は実装 Repository 側の課題である
+- 関連トークン: `color.action.*` / `{border.width.thick}` / `{border.width.thin}` / `radius.action` / `color.focus.ring` / `motion.transition.*` / `{disabled.opacity}`
+- 未確定事項: `tertiary` と `ghost` の使い分けと強弱の順 (見た目は太字・枠 `#212121` の `ghost` のほうが強い) / `tertiary` を砂色・主色の淡い面に置く場合の境界の示し方 / 状態一式 (follow-up #4。`secondary`・`tertiary` の hover は §53 で確定)・サイズ段階 sm/md/lg の実測なし (暫定 md のみ)
 
 ## Input
 
@@ -249,7 +259,7 @@
 - Do / Don't:
   - Do: 押すと開くことを、開いた先 (`Modal` の `sheet` / `drawer` / `popover`) と対応づける
   - Do: 現在の値をボタン上に出す。何が適用されているかをボタンを押さずに読めるようにする
-  - Don't: `Button` の variant (`primary` / `secondary` / `ghost` / `text`) で代用しない — それらは現在値・件数バッジを抱える形を持たない
+  - Don't: `Button` の variant (`primary` / `secondary` / `tertiary` / `ghost` / `text`) で代用しない — それらは現在値・件数バッジを抱える形を持たない
   - Don't: 件数を色だけで示さない (数字を表示する)
 - 関連トークン: `{size.tapTarget.open}` / `{trigger.radius}` / `{trigger.paddingBlock}` / `{trigger.paddingInline}` / `{trigger.gap}` / `{trigger.borderWidth}` / `{trigger.fontSize}` / `{trigger.badgeMinWidth}` / `{color.surface.default}` / `{color.border.default}` / `{color.text.strong}` / `{color.text.mutedStrong}` / `{color.brand.primary}` / `{color.text.inverse}` / `{font.heading.weight}` / `{color.focus.ring}` / `{disabled.opacity}`
 - [事実] 実装は 2 箇所 (`search_result_s.scss` L212-227・`chokuzen_s.scss` L304-323) にあり、**値は 1 つも違わない複写**である (本 Repository で実測)。最小の高さは実装では 44px (`calc(spacing.4 * 2.75)`) であり、`design.md` §4.2 の**区分 B** (1024px 未満 48px / 以上 32px) に合わせて変更する。追従帯の中の条件ボタン (`search_result_s.scss` L783) も同じ 44px を用いており同様に区分 B とする。絞り込み解除リンク (同 L314) は押すと条件が外れて再取得が走るため**区分 A** (48px / 40px) とする
@@ -759,7 +769,7 @@
   - アイコン — `{errorPage.iconSize}` (32px)。`error` = `{color.state.error}` / `muted` = `{color.text.mutedStrong}`
   - 見出し (`h1`) — `{font.heading.family}` / 1024px 未満 32px・1024px 以上 `{font.heading.h1Size}` (40px) / 700 / 行間 1.3 / `{color.text.strong}`
   - 本文 — `{font.body.size}` (16px) + 行間 1.8 + `{color.text.body}` / 最大幅 448px / 段落の間隔は本文の 1 行ぶん
-  - 操作 — `Button` (`primary`。副の操作は `secondary`)。副の操作があるときは縦に積み、幅いっぱい (最大 20rem) とする
+  - 操作 — `Button` (`primary`。副の操作は `tertiary`。実装の副の操作はいずれも「〜へ戻る」である)。副の操作があるときは縦に積み、幅いっぱい (最大 20rem) とする
   - 補助リンク — 最小の高さ `{size.tapTarget.commit}` (**区分 A** 48px / 1024px 以上 40px。実装は幅を問わず 48px の固定) / 14px / `{color.text.link}` + 下線
   - エラーコード — `{errorPage.codeFontSize}` (12px) + `{color.text.mutedStrong}`
 - 状態: なし
@@ -769,8 +779,8 @@
   - Don't: エラーコードだけで状況を伝えない
 - 関連トークン: `{errorPage.pagePaddingTop}` / `{errorPage.pagePaddingBottom}` / `{errorPage.cardRadius}` / `{errorPage.cardPaddingBlock}` / `{errorPage.cardPaddingInline}` / `{errorPage.cardGap}` / `{errorPage.iconSize}` / `{errorPage.codeFontSize}` / `{size.tapTarget.commit}` / `{font.heading.h1Size}` / `{color.surface.subtle}` / `{color.surface.default}` / `{color.state.error}` / `{color.text.mutedStrong}` / `{color.text.strong}` / `{color.text.body}` / `{color.text.link}`
 - [事実] 本節の値は実装の `err_s_global.scss` L25-247 と `Element/Member_s/_error_card.ctp` による (実装は 1 系統)。国内レンタカーの共通エラー画面は同じ実装を移植している (実装側の Owner 決定 OD-32 による。本 Repository に同決定の記録は無い)
-- [事実] 実装の `secondary` ボタンは枠 `{color.border.default}` (#CCCCCC・白面上 1.61:1) を持ち、[../../../governance/contrast-rules.md](../../../governance/contrast-rules.md) の役割 4 (3:1) に届かない。本書の `Button.secondary` は枠を定義していない。本節は操作の意匠を `Button` に委ね、`Button` に無い枠を本節で足さない
-- 未確定事項: 白い面の上に置く `Button.secondary` の境界の示し方 (実装は 1.61:1 の枠) / 最小の高さ 512px・本文の最大幅 448px・副の操作の最大幅 20rem の扱い (実装は spacing の倍数・rem で書いており、トークン化していない)
+- [事実] 実装の `secondary` ボタンは枠 `{color.border.default}` (#CCCCCC・白面上 1.61:1) を持ち、[../../../governance/contrast-rules.md](../../../governance/contrast-rules.md) の役割 4 (3:1) に届かない。本書では副の操作の「戻る」に `Button.tertiary` (枠 `#8E8E8E`・白面上 3.28:1) を用いる (Task 009-88)。本節は操作の意匠を `Button` に委ねる
+- 未確定事項: 最小の高さ 512px・本文の最大幅 448px・副の操作の最大幅 20rem の扱い (実装は spacing の倍数・rem で書いており、トークン化していない)
 
 ## SummaryBar
 
@@ -828,7 +838,7 @@
   - 次の手順 — 番号付きの一覧。最大幅 448px・左寄せ / 手順どうしの間隔 `{completion.stepGap}` (16px) / 番号と本文の間隔 `{completion.stepInnerGap}` (12px)
     - 番号 — 直径 `{completion.stepNumberSize}` (24px) の円 / 面 `{color.action.primary.bg}` + 数字 `{color.action.primary.text}` / `{completion.stepNumberFontSize}` (14px) + 700
     - 手順名 — 16px + 700 + `{color.text.strong}` / 説明 — 14px + `{color.text.mutedStrong}`
-  - 操作 — `Button` (`primary` / `secondary`)。最大幅 448px / 間隔 12px / 640px 未満は縦に積み、640px 以上は横に並べて主の操作を右に置く
+  - 操作 — `Button` (主の操作は `primary`。副の操作は誘導なら `secondary`、「戻る」など誘導でなければ `tertiary`)。最大幅 448px / 間隔 12px / 640px 未満は縦に積み、640px 以上は横に並べて主の操作を右に置く
 - 状態: なし
 - Do / Don't:
   - Do: 完了したことを見出しの文で伝える。印だけで伝えない
@@ -836,8 +846,8 @@
 - 関連トークン: `{completion.paddingBlock}` / `{completion.paddingInline}` / `{completion.gap}` / `{completion.markSize}` / `{completion.markIconSize}` / `{completion.stepGap}` / `{completion.stepInnerGap}` / `{completion.stepNumberSize}` / `{completion.stepNumberFontSize}` / `{color.surface.default}` / `{color.scheme.main.tint}` / `{color.action.primary.bg}` / `{color.action.primary.text}` / `{color.text.*}` / `{font.heading.*}` / `{radius.card}` 🚧
 - [事実] 本節の値は実装の `yarn_project/src/assets_s/css/booking_complete.scss` L13-190 と `MemberReserve/done.ctp` による (予約完了・2026-09-18)。認証系の完了カード (`auth_s_global.scss` `.ga-auth__card--done`・2026-09-23 / `--flow-done`・2026-09-23 / `.ga-auth__done-notes`・2026-09-24) は更新が新しいが、完了の印も次の手順の一覧も持たない文とボタンだけのカードであり、本節 (完了の印・次の手順・戻り先) とは部品の役割が異なると判断して比較から外した。問い合わせ (`.iq-done`・完了の印あり・2026-09-14)・資料請求 (`.frc-done`・09-15)・法人向け (`.sl-done`・09-11) は最終更新が前である。写真付きの登録完了 (`.ga-auth--photo-done`・09-24) と会員登録の完了 (`register.scss` `.ga-auth--register-done`・09-23) も、完了の印と手順の一覧を持たないため同じ理由で比較から外した
 - [事実] 器の最大幅 640px・手順と操作の最大幅 448px は spacing の倍数であり、トークン化していない
-- [事実] 実装の `secondary` ボタンは枠 `{color.border.default}` (白面上 1.61:1) を持つ。本節は操作の意匠を `Button` に委ね、`Button` に無い枠を本節で足さない (`ErrorPage` と同じ扱い)
-- 未確定事項: 白い面の上に置く `Button.secondary` の境界の示し方 (`ErrorPage` と同じ論点) / 手順が 3 以上の場合の並び
+- [事実] 実装の `secondary` ボタンは枠 `{color.border.default}` (白面上 1.61:1) を持つ。本節は操作の意匠を `Button` に委ね、枠は `Button` の各バリアントの定義に従う (`ErrorPage` と同じ扱い)
+- 未確定事項: 手順が 3 以上の場合の並び
 
 ## 変更履歴
 
@@ -878,3 +888,4 @@
 | 2026-11-12 | Task 009-85 ([Issue #205](https://github.com/tocoo/coocom-design-system/issues/205)・正本 = [../../../governance/owner-decisions.md](../../../governance/owner-decisions.md) §49 Y-6): `CompletionPanel` の用途を「予約の完了」から「予約・問い合わせ・加盟申請の完了」へ広げた (`design.md` §4.4 が完了画面をこの部品に従わせるため)。値・構成は変えていない。認証の完了画面は本部品ではないと明記した | Claude Code |
 | 2026-11-24 | Task 009-86 ([Issue #217](https://github.com/tocoo/coocom-design-system/issues/217)・正本 = [../../../governance/owner-decisions.md](../../../governance/owner-decisions.md) §50): Button に `spot` (スポット用の塗りボタン・砂色の面 + `#212121` の文字) を追加し、共通事項の variant 語彙に travel での `spot` の追加を書いた。hover は他のバリアントと同じ暫定参照 (opacity 変化) とし、使用範囲 (スポット的な利用に限る・同じ画面では 1 つの行き先・CTA 階層の代わりにしない・砂色を文字や枠に使わない) を Do / Don't に書いた。`OverlayTrigger` のバリアントの行の「`Button` の 4 語」を語数に依存しない表現に改めた | Claude Code |
 | 2026-11-26 | Task 009-87 ([Issue #219](https://github.com/tocoo/coocom-design-system/issues/219)・正本 = `design.md` §3.1・`governance/owner-decisions.md` §51): **共通事項の見出し割当の記述を推奨値に改めた** (h2 1.5rem / h3 1.25rem / h4〜h6 1rem・幅によらず 1 値、h1 は 1024px 以上 2.5rem / 未満 2rem のまま)。段下げの記述を、実寸が 4 の倍数である段であれば推奨値と異なる段を承認なしで選べる旨に置き換えた。`font.heading.h2Size` を用いる一覧・カードの見出しも 1.5rem になる | Claude Code |
+| 2026-12-25 | Task 009-88 ([Issue #224](https://github.com/tocoo/coocom-design-system/issues/224)・正本 = [../../../governance/owner-decisions.md](../../../governance/owner-decisions.md) §53): **`Button.secondary` の枠と hover を定義した。** 枠 = 主色 2px、文字 = 主色・太字 (従前 `#212121`)、hover = 面 `#E8EDFB`・枠と文字 `#2340A6`。役割を「2 番目に押してほしい誘導」とした。共通事項の variant 語彙に travel での `tertiary` の追加を書き、hover の暫定参照から `secondary`・`tertiary` を除いた。従前の `secondary` の見た目を `tertiary` として残し (枠 `#8E8E8E` 1px・hover = 面 `#F5F5F5` と枠 `#212121`)、「戻る」など誘導ではない操作に用いるとした。`ErrorPage` の副の操作と `CompletionPanel` の操作の行を改め、CTA の強弱階層と `spot`・`OverlayTrigger` の Don't の語の列挙に `tertiary` を加えた。`ErrorPage`・`CompletionPanel` の未確定事項のうち `Button.secondary` の境界の示し方を解消した | Claude Code |

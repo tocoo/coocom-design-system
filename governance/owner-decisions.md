@@ -2323,7 +2323,7 @@ WCAG 2.x 標準式により算出。不透明度 0.5 を白地 (`#FFFFFF`) の�
 
 ### 53-4. 本記録が決定しないこと
 
-- **実装への反映** (`secondary` の新しい見た目、誘導以外の `secondary` の `tertiary` への置き換え、#7538 の上書きの撤去)。範囲・順序・期限は実装 Repository 側の課題である。[事実] `tocoo/tocoo_travel` `origin/master` `91a5217f7` の `src` で、`secondary` のボタンは 81 か所 (`ds-btn` 42・`mypage-btn` 36・その他 3) あり、誘導以外にも用いている。**`tertiary` への置き換えより先に `secondary` の見た目やトークンを替えると、「戻る」なども青くなる。** 着手の可否を問う際に示した総数 42 は `ds-btn` だけの数であった。
+- **実装への反映** (`secondary` の新しい見た目、誘導以外の `secondary` の `tertiary` への置き換え、#7538 の上書きの撤去)。範囲・順序・期限は実装 Repository 側の課題である。[事実] `tocoo/tocoo_travel` では `color.action.secondary.*` を「戻る」など誘導以外のボタンや選択欄にも用いている。**これらの置き換えより先に `secondary` の見た目やトークンを替えると、「戻る」なども青くなる。** 対象の洗い出しは、クラス名ではなくトークンの参照元から行う。着手の可否を問う際に示した総数 42 は `ds-btn` だけの数であった。
 - **`tertiary` を砂色・主色の淡い面に置く場合の境界の示し方** (2.18:1・2.80:1)。
 - **`tertiary` と `ghost` の使い分けと強弱の順**。
 - **`secondary` の focus の意匠** (フォーカスの輪と枠が同じ `#2C50C8`)。
@@ -2409,3 +2409,4 @@ WCAG 2.x 標準式により算出。不透明度 0.5 を白地 (`#FFFFFF`) の�
 | 2026-11-26 | Task 009-87: §51「文書レベルの見出しのサイズを推奨値とし、`h2` 24px・`h3` 20px・`h4`〜`h6` 16px を幅によらない 1 値にする (travel / rental-car)」を §1〜§50 と分離して追加 ([Issue #219](https://github.com/tocoo/coocom-design-system/issues/219))。改訂着手の設計承認 (51-1)・影響度 = 高 (51-2)・現在判断 AA-1〜AA-5 (51-3)・置き換える既存の判断 (51-4)・決定しないこと (51-5) を記録した。 | Claude Code |
 | 2026-12-09 | §52「インバウンド (inbound) の初期範囲一覧を、Service Design が未着手のまま Screen Requirements に置くことの現在判断の記録」を §1〜§51 と分離して追加 ([Issue #223](https://github.com/tocoo/coocom-design-system/issues/223)・PR #222)。U-1 の判断 (置いてよい・Web部責任者・2026-12-09) を記録した。影響度は未判定 (U-2)。承認済みの review-approval-rules.md 本体は改定していない | Claude Code |
 | 2026-12-25 | Task 009-88: §53「副ボタン `Button.secondary` の枠・hover・役割の定義と、3 番目のボタン `Button.tertiary` の新設 (travel)」を §1〜§52 と分離して追加 ([Issue #224](https://github.com/tocoo/coocom-design-system/issues/224))。改訂着手の設計承認 (53-1)・影響度 = 高 (53-2)・現在判断 BB-1〜BB-3 (53-3)・決定しないこと (53-4) を記録した。承認済みの review-approval-rules.md 本体は改定していない | Claude Code |
+| 2026-12-28 | Task 009-88R の記述是正: PR #225 のコードレビューの指摘に対応。§53-4「実装への反映」から `secondary` のボタンの件数 (81 か所) と内訳を削除した。クラス名で数えたため漏れがあり、件数は実装側の課題 ([tocoo/tocoo_travel#7548](https://github.com/tocoo/tocoo_travel/issues/7548)) で扱うためである。置き換えの順序の注意は残し、対象をトークンの参照元から洗い出す旨を加えた。§53-3 の現在判断は不変 | Claude Code |
